@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A Question for You</title>
+
+    <!-- ===================================================
+       FONTS
+       Great Vibes   → dreamy cursive / script headlines
+       Cormorant Garamond → refined italic serif body
+       DM Serif Display   → elegant display headings
+       =================================================== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=DM+Serif+Display:ital@0;1&family=Great+Vibes&display=swap"
+        rel="stylesheet" />
+
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+    <!-- ============================================================
+     AUDIO — replace src="" with path to your .mp3 / .ogg file
+     e.g.  <source src="music.mp3" type="audio/mp3" />
+     ============================================================ -->
+    <audio id="bg-music" loop>
+        <source src="" type="audio/mp3" />
+    </audio>
+
+    <!-- ============================================================
+     MUSIC TOGGLE BUTTON (fixed top-right)
+     ============================================================ -->
+    <button id="music-btn" aria-label="Toggle background music">
+        <span id="music-icon">♪</span>
+    </button>
+
+    <!-- ============================================================
+     FLOATING PARTICLES LAYER
+     Populated dynamically by particles.js
+     ============================================================ -->
+    <div id="particles-container"></div>
+
+    <!-- ============================================================
+     CONFETTI CANVAS (drawn by confetti.js on acceptance)
+     ============================================================ -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- ============================================================
+     ██  HERO SECTION  ██
+     Full-viewport romantic gradient + glowing orbs + headline
+     ============================================================ -->
+    <section id="hero">
+        <!-- Ambient glowing orbs (pure CSS, no images) -->
+        <div class="orb orb--1"></div>
+        <div class="orb orb--2"></div>
+        <div class="orb orb--3"></div>
+        <div class="orb orb--4"></div>
+
+        <!-- Twinkling star-dots layer -->
+        <div id="stars"></div>
+
+        <!-- Main content -->
+        <div class="hero__content">
+            <!-- ★ CUSTOMIZE: Change headline & sub-headline text here -->
+            <p class="hero__eyebrow">A story worth telling</p>
+            <h1 class="hero__headline">From the moment<br />I met you…MALUHH</h1>
+            <div class="hero__rule"></div>
+            <p class="hero__sub">
+                …every breath became lighter,<br />
+                every moment became golden,<br />
+                and my heart finally found its home.
+            </p>
+        </div>
+
+        <!-- Animated scroll hint -->
+        <div class="hero__scroll-hint">
+            <span class="hero__scroll-text">Scroll</span>
+            <span class="hero__scroll-arrow">↓</span>
+        </div>
+    </section>
+
+    <!-- ============================================================
+     ██  OUR LOVE STORY  ██
+     Vertical timeline with alternating left / right cards
+     ============================================================ -->
+    <section id="story">
+        <!-- Section header -->
+        <div class="section-header reveal">
+            <p class="section-header__eyebrow">Chapter One</p>
+            <h2 class="section-header__title">Our Love Story</h2>
+            <div class="section-header__rule"></div>
+        </div>
+
+        <!-- Timeline wrapper -->
+        <div class="timeline">
+
+            <!-- ★ CUSTOMIZE: Edit, add, or remove .timeline-item blocks.
+         Odd items align left; even items align right (desktop).
+         On mobile they stack vertically. -->
+
+            <!-- Item 1 -->
+            <div class="timeline-item reveal">
+                <div class="timeline-item__dot">♥</div>
+                <div class="timeline-card">
+                    <span class="timeline-card__date">Spring · 2019</span>
+                    <h3 class="timeline-card__title">The First Hello</h3>
+                    <p class="timeline-card__body">
+                        I saw you across the room and forgot every word I had ever learned.
+                        You smiled — and the entire world rearranged itself around that single moment.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="timeline-item reveal">
+                <div class="timeline-item__dot">♥</div>
+                <div class="timeline-card">
+                    <span class="timeline-card__date">Summer · 2019</span>
+                    <h3 class="timeline-card__title">Our First Adventure</h3>
+                    <p class="timeline-card__body">
+                        We drove for hours with no map, windows down, laughing at nothing at all.
+                        I realised then — anywhere becomes paradise when you are beside me.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="timeline-item reveal">
+                <div class="timeline-item__dot">♥</div>
+                <div class="timeline-card">
+                    <span class="timeline-card__date">Autumn · 2020</span>
+                    <h3 class="timeline-card__title">The Night I Knew</h3>
+                    <p class="timeline-card__body">
+                        Rain on the window. Your head on my shoulder. A silence that felt like the
+                        safest place on earth. I knew then — you were home.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="timeline-item reveal">
+                <div class="timeline-item__dot">♥</div>
+                <div class="timeline-card">
+                    <span class="timeline-card__date">Winter · 2021</span>
+                    <h3 class="timeline-card__title">Dancing in the Kitchen</h3>
+                    <p class="timeline-card__body">
+                        No music playing. No reason at all — just you reaching for my hand.
+                        We swayed together, and I memorised the way the light caught your laugh.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Item 5 -->
+            <div class="timeline-item reveal">
+                <div class="timeline-item__dot">♥</div>
+                <div class="timeline-card">
+                    <span class="timeline-card__date">Spring · 2023</span>
+                    <h3 class="timeline-card__title">Building Our World</h3>
+                    <p class="timeline-card__body">
+                        A tiny apartment, mismatched furniture — and everything perfect.
+                        For the first time, "home" was not a place. It was waking up next to you.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Item 6 -->
+            <div class="timeline-item reveal">
+                <div class="timeline-item__dot">♥</div>
+                <div class="timeline-card">
+                    <span class="timeline-card__date">Now · Forever</span>
+                    <h3 class="timeline-card__title">The Rest of Our Story</h3>
+                    <p class="timeline-card__body">
+                        Every chapter better than the last. I do not want to read this story alone.
+                        I want to write every remaining page with you by my side.
+                    </p>
+                </div>
+            </div>
+
+        </div><!-- /timeline -->
+    </section>
+
+    <!-- ============================================================
+     ██  HEARTFELT MESSAGE  ██
+     Handwritten-style love letter on a lined "paper" card
+     ============================================================ -->
+    <section id="letter">
+        <div class="section-header reveal">
+            <p class="section-header__eyebrow">Words from my heart</p>
+            <h2 class="section-header__title">A Letter for You</h2>
+            <div class="section-header__rule"></div>
+        </div>
+
+        <div class="letter reveal">
+            <!-- Decorative red margin line + ruled lines via CSS pseudo-elements -->
+            <div class="letter__inner">
+
+                <!-- ★ CUSTOMIZE: greeting, body paragraphs, and signature -->
+                <p class="letter__greeting">My Dearest,</p>
+
+                <p class="letter__body">
+                    If I could bottle every feeling you have ever given me,
+                    it would fill an entire ocean — warm, golden, and overflowing
+                    with light. You came into my life quietly, and turned everything
+                    I thought I knew upside down in the most beautiful way.
+                </p>
+
+                <p class="letter__body">
+                    I love the way you laugh when something surprises you. I love
+                    the way you hold your coffee with both hands on cold mornings.
+                    I love that you still reach for my fingers without thinking —
+                    as if holding on to me is the most natural thing in the world.
+                </p>
+
+                <p class="letter__body">
+                    You are my favourite person, my greatest adventure, and the
+                    gentlest force I have ever known. Every single day beside you
+                    is a gift I never knew I needed — and I want a lifetime of them.
+                </p>
+
+                <p class="letter__body">
+                    So I have something to ask you. Not with grand gestures or
+                    rehearsed words — but with my whole heart, bare and open,
+                    the way you have always truly seen me.
+                </p>
+
+                <!-- ★ CUSTOMIZE: Change the signature name -->
+                <p class="letter__signature">— Always yours, <em>forever</em></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+     ██  MEMORIES  ██
+     Polaroid-style photo grid.
+     ★ CUSTOMIZE: Replace each .polaroid__image content with an
+       <img> tag, e.g.:
+         <img src="photo.jpg" alt="Description" />
+       The emoji placeholders are just stand-ins.
+     ============================================================ -->
+    <section id="memories">
+        <div class="section-header reveal">
+            <p class="section-header__eyebrow">Treasured moments</p>
+            <h2 class="section-header__title">Our Memories</h2>
+            <div class="section-header__rule"></div>
+        </div>
+
+        <div class="memories-grid">
+
+            <div class="polaroid reveal">
+                <div class="polaroid__tape"></div>
+                <div class="polaroid__image" style="background: linear-gradient(145deg, #f2d0d9, #d5c5e8)">🌅</div>
+                <p class="polaroid__caption">First sunset together</p>
+            </div>
+
+            <div class="polaroid reveal">
+                <div class="polaroid__tape"></div>
+                <div class="polaroid__image" style="background: linear-gradient(145deg, #d5c5e8, #e2c98a)">🍂</div>
+                <p class="polaroid__caption">Autumn walks</p>
+            </div>
+
+            <div class="polaroid reveal">
+                <div class="polaroid__tape"></div>
+                <div class="polaroid__image" style="background: linear-gradient(145deg, #e2c98a, #f2d0d9)">☕</div>
+                <p class="polaroid__caption">Lazy Sunday mornings</p>
+            </div>
+
+            <div class="polaroid reveal">
+                <div class="polaroid__tape"></div>
+                <div class="polaroid__image" style="background: linear-gradient(145deg, #d5c5e8, #f0dce4)">🌙</div>
+                <p class="polaroid__caption">Starlit evenings</p>
+            </div>
+
+            <div class="polaroid reveal">
+                <div class="polaroid__tape"></div>
+                <div class="polaroid__image" style="background: linear-gradient(145deg, #f2d0d9, #e2c98a)">✈️</div>
+                <p class="polaroid__caption">Our first trip abroad</p>
+            </div>
+
+            <div class="polaroid reveal">
+                <div class="polaroid__tape"></div>
+                <div class="polaroid__image" style="background: linear-gradient(145deg, #ede7f6, #f5efe6)">💐</div>
+                <p class="polaroid__caption">The garden we planted</p>
+            </div>
+
+        </div><!-- /memories-grid -->
+    </section>
+
+    <!-- ============================================================
+     ██  THE PROPOSAL  ██
+     Dramatic reveal + answer buttons
+     ============================================================ -->
+    <section id="proposal">
+        <!-- Ambient glow behind the question -->
+        <div class="proposal__glow"></div>
+
+        <div class="proposal__content reveal">
+            <p class="proposal__preamble">💍</p>
+
+            <!-- ★ CUSTOMIZE: Change the lead-in sentence -->
+            <p class="proposal__lead">
+                I have been holding this in my heart for a very long time…
+            </p>
+
+            <!-- Big dramatic question — animates in with scale + glow -->
+            <h2 class="proposal__question" id="proposal-question">
+                Will You<br />Marry Me?
+            </h2>
+
+            <p class="proposal__hint">Choose with your heart</p>
+
+            <!-- Answer buttons -->
+            <div class="proposal__buttons">
+                <!-- ★ CUSTOMIZE: Change button labels if you like -->
+                <button class="btn btn--yes" onclick="onAccept(event)">Yes 💍</button>
+                <button class="btn btn--forever" onclick="onAccept(event)">Forever ❤️</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+     ██  ACCEPTANCE OVERLAY  ██
+     Appears on top of everything when a button is clicked.
+     ============================================================ -->
+    <div id="acceptance-overlay" class="overlay">
+        <div class="overlay__card">
+            <p class="overlay__icons">💍 ✨ 💕</p>
+
+            <!-- ★ CUSTOMIZE: title & message shown after acceptance -->
+            <h2 class="overlay__title">Forever & Always</h2>
+            <p class="overlay__message">
+                Thank you for choosing forever with me.<br /><br />
+                From this moment on, every sunrise, every laugh,
+                every quiet evening is ours to treasure together.
+                You have made me the happiest person in the world.
+            </p>
+
+            <button class="overlay__close" onclick="closeAcceptance()">✕ Close</button>
+        </div>
+    </div>
+
+    <!-- ============================================================
+     FOOTER
+     ============================================================ -->
+    <footer class="footer">
+        <p class="footer__heart">♥</p>
+        <p class="footer__text">Written with all the love in the world</p>
+    </footer>
+
+    <!-- ============================================================
+     SCRIPTS (order matters)
+     ============================================================ -->
+    <script src="particles.js"></script>
+    <script src="confetti.js"></script>
+    <script src="main.js"></script>
+
+</body>
+
+</html>
